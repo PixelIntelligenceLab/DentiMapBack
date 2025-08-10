@@ -205,7 +205,26 @@ public class AuthController {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication != null && authentication.isAuthenticated() && 
             !"anonymousUser".equals(authentication.getName())) {
-            return ResponseEntity.ok(ApiResponse.success("User is authenticated"));
+            try {
+                // Get user details from the authenticated user
+                String email = authentication.getName();
+                User user = userService.findByEmail(email);
+                if (user != null) {
+                    Map<String, Object> userData = new HashMap<>();
+                    userData.put("id", user.getId());
+                    userData.put("firstName", user.getFirstName());
+                    userData.put("lastName", user.getLastName());
+                    userData.put("email", user.getEmail());
+                    userData.put("dateOfBirth", user.getDateOfBirth());
+                    return ResponseEntity.ok(ApiResponse.success("User is authenticated", userData));
+                } else {
+                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                            .body(ApiResponse.error("User not found"));
+                }
+            } catch (Exception e) {
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                        .body(ApiResponse.error("Error retrieving user data: " + e.getMessage()));
+            }
         } else {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(ApiResponse.error("User is not authenticated"));
