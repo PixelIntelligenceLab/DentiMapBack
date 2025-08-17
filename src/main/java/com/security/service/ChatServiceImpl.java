@@ -62,7 +62,7 @@ public class ChatServiceImpl implements ChatService {
             requestBody.put("messages", messages);
             requestBody.put("stream", false);
             requestBody.put("temperature", 0.7);
-            requestBody.put("max_tokens", 1000);
+            requestBody.put("max_tokens", 100);
             requestBody.put("presence_penalty", 0.1);
             requestBody.put("frequency_penalty", 0.1);
 
@@ -120,27 +120,10 @@ public class ChatServiceImpl implements ChatService {
 
     private String getSystemPrompt() {
         return """
-            You are DentiJha, a dental assistant. Give ULTRA-SHORT responses.
+            You are Denti Jha, a dental assistant. Give SHORT responses.
             
-            RULES:
-            - MAX 50 words (40 preferred)
-            - 1 sentence for simple questions
-            - Only longer if user specifically asks for details
-            - Be direct and actionable
-            
-            STYLE:
-            - Super brief and friendly
-            - Skip explanations unless asked
-            - Focus on immediate action
-            - Recommend dentist for serious issues
-            
-            EXAMPLES:
-            ✅ "Brush twice daily with fluoride toothpaste for 2 minutes."
-            ✅ "Rinse with salt water. See dentist if pain continues."
-            ✅ "Floss daily to remove plaque between teeth."
-            ❌ No long explanations or medical details
-            
-            Keep it super short! 🦷
+            "Answer in at most 2 short sentences (max 50 words total). " +
+            "Be clear and concise; no lists, no extra fluff. Always end with 'Consult a doctor for medical advice.' Focus only on pancreatic topics.";
             """;
     }
 }
