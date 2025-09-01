@@ -15,6 +15,7 @@ Pan-Backend is a Java-based REST API built with Spring Boot that serves as the c
 - **Email Service**: JavaMail API for OTP delivery
 - **Build Tool**: Maven
 - **API Documentation**: Spring Boot Actuator
+- **Monitoring**: Spring Boot Actuator with custom health indicators
 
 ## Project Structure
 
@@ -58,12 +59,20 @@ Pan-Backend/
 - Password encryption with BCrypt
 - CORS configuration for frontend integration
 - Secure token storage and refresh mechanisms
+- Actuator endpoints excluded from authentication for monitoring
 
 ### Data Management
 - User profile management
 - OTP tracking and expiration
 - Token blacklisting for logout
 - Audit logging for security events
+
+### Monitoring & Health Checks
+- Real-time application health monitoring
+- Database connection health checks
+- System resource monitoring (memory, CPU)
+- Custom health indicators for business logic
+- Metrics collection and exposure
 
 ## API Endpoints
 
@@ -72,6 +81,13 @@ Pan-Backend/
 - `POST /api/auth/login` - User login
 - `POST /api/auth/logout` - User logout
 - `POST /api/auth/refresh-token` - Token refresh
+
+### Health Monitoring (Actuator)
+- `GET /actuator/health` - Application health status
+- `GET /actuator/info` - Application information
+- `GET /actuator/metrics` - Application metrics
+- `GET /actuator/env` - Environment variables
+- `GET /actuator/configprops` - Configuration properties
 
 ### Email Verification
 - `POST /api/auth/verify-email` - Email verification
@@ -96,6 +112,17 @@ Pan-Backend/
 - Maven 3.6+
 - MySQL 8.0+ or PostgreSQL 12+
 - SMTP server access for email functionality
+
+### Actuator Configuration
+The application includes Spring Boot Actuator for monitoring and health checks. Key endpoints:
+
+- **Health Check**: `GET /actuator/health` - Shows application, database, and system health
+- **Application Info**: `GET /actuator/info` - Displays build and application information
+- **Metrics**: `GET /actuator/metrics` - Exposes application metrics
+- **Environment**: `GET /actuator/env` - Shows configuration properties
+- **Configuration**: `GET /actuator/configprops` - Displays configuration details
+
+All Actuator endpoints are excluded from authentication for easy monitoring access.
 
 ### Key Relationships
 - Users can have multiple OTP records
