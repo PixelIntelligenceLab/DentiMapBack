@@ -1,4 +1,4 @@
-name: CI/CD to EC2 (master)
+name: CI/CD to EC2 (main)
 
 on:
   push:
@@ -47,7 +47,7 @@ jobs:
 
             IMAGE="${{ secrets.DOCKERHUB_USERNAME }}/dentimapbackend:latest"
             CONTAINER="dentimap"
-            PORT=8080
+            PORT=80
             ENV_FILE="$HOME/.env"
             ACTUATOR="http://localhost:${PORT}/actuator/health"
 
@@ -57,10 +57,10 @@ jobs:
             echo "[deploy] Stopping old container (if any)..."
             docker rm -f "$CONTAINER" 2>/dev/null || true
 
-            echo "[deploy] Starting new container..."
+            echo "[deploy] Starting new container on port 80..."
             docker run -d \
               --name "$CONTAINER" \
-              -p ${PORT}:8080 \
+              -p ${PORT}:80 \
               --restart unless-stopped \
               --env-file "$ENV_FILE" \
               "$IMAGE"
