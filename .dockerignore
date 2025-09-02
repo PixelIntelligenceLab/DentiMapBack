@@ -1,6 +1,7 @@
+target
 .git
-target/
-**/node_modules
-.env*
-.DS_Store
-*.md
+.gitignore
+.idea
+*.iml
+node_modules
+.env
