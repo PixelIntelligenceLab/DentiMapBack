@@ -58,7 +58,7 @@ public class SecurityConfig {
             public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
                     org.springframework.security.core.Authentication authentication) throws IOException, ServletException {
                 // Redirect to frontend with success parameter
-                getRedirectStrategy().sendRedirect(request, response, "http://localhost:3000/DentiMap/login?oauth2_success=true");
+                getRedirectStrategy().sendRedirect(request, response, "https://debeshjha.github.io/DentiMap/login?oauth2_success=true");
             }
         };
     }
@@ -86,7 +86,7 @@ public class SecurityConfig {
             )
             .oauth2Login(oauth2 -> oauth2
                 .successHandler(oauth2SuccessHandler())
-                .failureUrl("http://localhost:3000/DentiMap/login?oauth2_failure=true")
+                .failureUrl("https://debeshjha.github.io/DentiMap/login?oauth2_failure=true")
             )
             .authenticationProvider(authenticationProvider());
 
@@ -96,9 +96,22 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(Arrays.asList("http://localhost:3000", "http://localhost:3001", "http://127.0.0.1:3000", "http://localhost:8081", "http://localhost:8082", "http://localhost:3000/DentiMap","http://localhost:3000/DentiMap/otp"));
-        configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        configuration.setAllowedOrigins(Arrays.asList(
+            "http://localhost:3000", 
+            "http://localhost:3001", 
+            "http://127.0.0.1:3000", 
+            "http://localhost:8081", 
+            "http://localhost:8082", 
+            "http://localhost:3000/DentiMap",
+            "http://localhost:3000/DentiMap/otp",
+            "https://debeshjha.github.io",
+            "https://debeshjha.github.io/DentiMap",
+            "https://debeshjha.github.io/DentiMap/login",
+            "https://map.paninsight.org"
+        ));
+        configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
         configuration.setAllowedHeaders(Arrays.asList("*"));
+        configuration.setExposedHeaders(Arrays.asList("Authorization", "Content-Type", "X-Requested-With"));
         configuration.setAllowCredentials(true);
         configuration.setMaxAge(3600L);
 
